@@ -6,6 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		151072AD2EF9CC100061A992 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 151072AC2EF9CC100061A992 /* FirebaseAuth */; };
+		151072AF2EF9CC170061A992 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 151072AE2EF9CC170061A992 /* FirebaseCore */; };
+		151072B12EF9CC1F0061A992 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 151072B02EF9CC1F0061A992 /* FirebaseFirestore */; };
+		15210C432F06B53400D2F4E9 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 15210C422F06B53400D2F4E9 /* FirebaseStorage */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		15FCA1E12EF99F75003FC5A4 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -22,6 +29,19 @@
 			remoteInfo = Piccy;
 		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		151605DF2F190635007BC20B /* Embed App Clips */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/AppClips";
+			dstSubfolderSpec = 16;
+			files = (
+			);
+			name = "Embed App Clips";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		15FCA1D32EF99F71003FC5A4 /* Piccy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Piccy.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -52,6 +72,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				151072AF2EF9CC170061A992 /* FirebaseCore in Frameworks */,
+				15210C432F06B53400D2F4E9 /* FirebaseStorage in Frameworks */,
+				151072AD2EF9CC100061A992 /* FirebaseAuth in Frameworks */,
+				151072B12EF9CC1F0061A992 /* FirebaseFirestore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -72,12 +96,20 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		151072AB2EF9CC100061A992 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		15FCA1CA2EF99F71003FC5A4 = {
 			isa = PBXGroup;
 			children = (
 				15FCA1D52EF99F71003FC5A4 /* Piccy */,
 				15FCA1E32EF99F75003FC5A4 /* PiccyTests */,
 				15FCA1ED2EF99F75003FC5A4 /* PiccyUITests */,
+				151072AB2EF9CC100061A992 /* Frameworks */,
 				15FCA1D42EF99F71003FC5A4 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -102,6 +134,7 @@
 				15FCA1CF2EF99F71003FC5A4 /* Sources */,
 				15FCA1D02EF99F71003FC5A4 /* Frameworks */,
 				15FCA1D12EF99F71003FC5A4 /* Resources */,
+				151605DF2F190635007BC20B /* Embed App Clips */,
 			);
 			buildRules = (
 			);
@@ -112,6 +145,10 @@
 			);
 			name = Piccy;
 			packageProductDependencies = (
+				151072AC2EF9CC100061A992 /* FirebaseAuth */,
+				151072AE2EF9CC170061A992 /* FirebaseCore */,
+				151072B02EF9CC1F0061A992 /* FirebaseFirestore */,
+				15210C422F06B53400D2F4E9 /* FirebaseStorage */,
 			);
 			productName = Piccy;
 			productReference = 15FCA1D32EF99F71003FC5A4 /* Piccy.app */;
@@ -195,6 +232,9 @@
 			);
 			mainGroup = 15FCA1CA2EF99F71003FC5A4;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				151072A82EF9C1430061A992 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 15FCA1D42EF99F71003FC5A4 /* Products */;
 			projectDirPath = "";
@@ -395,16 +435,18 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 7H7LARU83Y;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.social-networking";
+				INFOPLIST_KEY_NSCameraUsageDescription = "We need camera access to scan event QR codes";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -427,16 +469,18 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 7H7LARU83Y;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.social-networking";
+				INFOPLIST_KEY_NSCameraUsageDescription = "We need camera access to scan event QR codes";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -578,6 +622,40 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		151072A82EF9C1430061A992 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.7.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		151072AC2EF9CC100061A992 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 151072A82EF9C1430061A992 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		151072AE2EF9CC170061A992 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 151072A82EF9C1430061A992 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		151072B02EF9CC1F0061A992 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 151072A82EF9C1430061A992 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		15210C422F06B53400D2F4E9 /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 151072A82EF9C1430061A992 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 15FCA1CB2EF99F71003FC5A4 /* Project object */;
 }
