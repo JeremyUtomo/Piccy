@@ -282,8 +282,10 @@ struct EventDetailView: View {
                             }
                         }
                     } else if gesture.translation.width < -100 {
-                        // Left swipe: show owner detail if not in participants/dashboard mode
-                        if !showParticipants && !showOwnerDashboard && !showOwnerDetail {
+                        // Left swipe: show slideshow if event ended, otherwise show owner detail
+                        if isEventEnded && !showParticipants && !showOwnerDashboard && !showOwnerDetail {
+                            showSlideshow = true
+                        } else if !showParticipants && !showOwnerDashboard && !showOwnerDetail {
                             withAnimation { showOwnerDetail = true }
                         } else if showOwnerDashboard {
                             withAnimation { showOwnerDashboard = false }
@@ -298,6 +300,10 @@ struct EventDetailView: View {
         .navigationDestination(isPresented: $navigateToGallery) {
             EventGalleryView(event: displayEvent)
                 .environmentObject(authManager)
+        }
+        .navigationDestination(isPresented: $showSlideshow) {
+            SlideshowView(event: displayEvent)
+        }
         }
         .sheet(isPresented: $showQRCode) {
             EventQRCodeView(event: displayEvent)
