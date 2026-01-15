@@ -304,7 +304,6 @@ struct EventDetailView: View {
         .navigationDestination(isPresented: $showSlideshow) {
             SlideshowView(event: displayEvent)
         }
-        }
         .sheet(isPresented: $showQRCode) {
             EventQRCodeView(event: displayEvent)
         }
