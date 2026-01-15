@@ -44,6 +44,10 @@ struct EventDetailView: View {
         return now >= displayEvent.startDate && now <= displayEvent.endDate
     }
     
+    private var isEventEnded: Bool {
+        Date() > displayEvent.endDate
+    }
+    
     var body: some View {
         ZStack(alignment: .leading) {
             Color(.systemBackground)
