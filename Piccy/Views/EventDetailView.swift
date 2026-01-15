@@ -7,8 +7,8 @@ import SwiftUI
 import PhotosUI
 
 struct EventDetailView: View {
-            // 0 = EventDetail, 1 = OwnerDetail
-            @State private var selectedPage = 0
+            // 0 = Slideshow, 1 = EventDetail, 2 = OwnerDetail
+            @State private var selectedPage = 1
         // Computed property for participant display names
     let event: Event
     var shouldNavigateToRoot: Bool = false
@@ -41,6 +41,10 @@ struct EventDetailView: View {
         // Participants can only upload during event
         let now = Date()
         return now >= displayEvent.startDate && now <= displayEvent.endDate
+    }
+    
+    private var isEventEnded: Bool {
+        Date() > displayEvent.endDate
     }
     
     var body: some View {
@@ -83,9 +87,15 @@ struct EventDetailView: View {
                 .zIndex(2)
             }
 
-            // Main content: paged swipe between event detail and owner detail
+            // Main content: paged swipe between slideshow, event detail and owner detail
             VStack(spacing: 0) {
                 TabView(selection: $selectedPage) {
+                    // Slideshow Page (only if event ended)
+                    if isEventEnded {
+                        SlideshowView(event: displayEvent)
+                            .tag(0)
+                    }
+                    
                     // Event Detail Page
                     ScrollView {
                         VStack(spacing: 24) {
@@ -211,7 +221,7 @@ struct EventDetailView: View {
                             .padding(.bottom, 32)
                         }
                     }
-                    .tag(0)
+                    .tag(1)
 
                     // Owner Detail Page (only for owner)
                     if authManager.currentUser?.id == displayEvent.ownerId {
@@ -219,19 +229,24 @@ struct EventDetailView: View {
                             event: displayEvent,
                             eventViewModel: eventViewModel
                         )
-                        .tag(1)
+                        .tag(2)
                     }
                 }
                 .tabViewStyle(PageTabViewStyle(indexDisplayMode: .never))
 
                 // Page indicator (dots)
                 HStack(spacing: 8) {
+                    if isEventEnded {
+                        Circle()
+                            .fill(selectedPage == 0 ? Color.blue : Color.gray.opacity(0.4))
+                            .frame(width: 8, height: 8)
+                    }
                     Circle()
-                        .fill(selectedPage == 0 ? Color.blue : Color.gray.opacity(0.4))
+                        .fill(selectedPage == 1 ? Color.blue : Color.gray.opacity(0.4))
                         .frame(width: 8, height: 8)
                     if authManager.currentUser?.id == displayEvent.ownerId {
                         Circle()
-                            .fill(selectedPage == 1 ? Color.blue : Color.gray.opacity(0.4))
+                            .fill(selectedPage == 2 ? Color.blue : Color.gray.opacity(0.4))
                             .frame(width: 8, height: 8)
                     }
                 }
@@ -277,15 +292,11 @@ struct EventDetailView: View {
                             }
                         }
                     } else if gesture.translation.width < -100 {
-                        // Left swipe: show owner detail if not in participants/dashboard mode
-                        if !showParticipants && !showOwnerDashboard && !showOwnerDetail {
-                            withAnimation { showOwnerDetail = true }
-                        } else if showOwnerDashboard {
+                        // Left swipe: close panels
+                        if showOwnerDashboard {
                             withAnimation { showOwnerDashboard = false }
                         } else if showParticipants {
                             withAnimation { showParticipants = false }
-                        } else if showOwnerDetail {
-                            withAnimation { showOwnerDetail = false }
                         }
                     }
                 }
