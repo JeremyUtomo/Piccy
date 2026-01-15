@@ -15,7 +15,7 @@ struct SlideshowView: View {
     
     var body: some View {
         ZStack {
-            Color.black
+            Color(.systemBackground)
                 .ignoresSafeArea()
             
             if isLoading {
@@ -32,45 +32,33 @@ struct SlideshowView: View {
                         .foregroundColor(.gray)
                 }
             } else {
-                VStack(spacing: 0) {
-                    // Close button
-                    HStack {
-                        Spacer()
-                        Button(action: { dismiss() }) {
-                            Image(systemName: "xmark.circle.fill")
-                                .font(.system(size: 32))
-                                .foregroundColor(.white)
-                        }
-                        .padding()
-                    }
-                    
-                    Spacer()
-                    
-                    // Photo display with vertical scrolling
-                    ScrollViewReader { proxy in
+                // Photo display with vertical scrolling
+                ScrollViewReader { proxy in
                         ScrollView(.vertical, showsIndicators: false) {
-                            VStack(spacing: 0) {
+                            VStack(spacing: 40) {
                                 ForEach(Array(photos.enumerated()), id: \.element.id) { index, photo in
                                     AsyncImage(url: URL(string: photo.imageUrl)) { phase in
                                         switch phase {
                                         case .empty:
                                             Rectangle()
-                                                .fill(Color.black)
-                                                .frame(height: UIScreen.main.bounds.height - 180)
+                                                .fill(Color(.systemBackground))
+                                                .frame(maxWidth: .infinity)
+                                                .frame(height: UIScreen.main.bounds.height - 100)
                                                 .overlay(
                                                     ProgressView()
                                                         .scaleEffect(1.5)
-                                                        .tint(.white)
                                                 )
                                         case .success(let image):
                                             image
                                                 .resizable()
                                                 .aspectRatio(contentMode: .fit)
-                                                .frame(height: UIScreen.main.bounds.height - 180)
+                                                .cornerRadius(12)
+                                                .padding(.horizontal, 20)
                                         case .failure:
                                             Rectangle()
-                                                .fill(Color.black)
-                                                .frame(height: UIScreen.main.bounds.height - 180)
+                                                .fill(Color(.systemBackground))
+                                                .frame(maxWidth: .infinity)
+                                                .frame(height: UIScreen.main.bounds.height - 100)
                                                 .overlay(
                                                     VStack(spacing: 12) {
                                                         Image(systemName: "exclamationmark.triangle")
@@ -82,8 +70,9 @@ struct SlideshowView: View {
                                                 )
                                         @unknown default:
                                             Rectangle()
-                                                .fill(Color.black)
-                                                .frame(height: UIScreen.main.bounds.height - 180)
+                                                .fill(Color(.systemBackground))
+                                                .frame(maxWidth: .infinity)
+                                                .frame(height: UIScreen.main.bounds.height - 100)
                                         }
                                     }
                                     .id(index)
@@ -101,15 +90,6 @@ struct SlideshowView: View {
                             }
                         }
                     }
-                    
-                    Spacer()
-                    
-                    // Photo counter
-                    Text("\(currentIndex + 1) / \(photos.count)")
-                        .font(.system(size: 16, weight: .medium))
-                        .foregroundColor(.white)
-                        .padding(.bottom, 32)
-                }
             }
         }
         .onAppear {
