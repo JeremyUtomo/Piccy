@@ -27,6 +27,7 @@ struct EventDetailView: View {
     @State private var selectedPhotoItem: PhotosPickerItem? = nil
     @State private var isUploadingPhoto = false
     @State private var uploadError: String? = nil
+    @State private var showSlideshow = false
     
     var displayEvent: Event {
         currentEvent ?? event
