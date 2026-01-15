@@ -10,6 +10,7 @@ struct SlideshowView: View {
     @State private var photos: [Photo] = []
     @State private var currentIndex = 0
     @State private var isLoading = true
+    @State private var timer: Timer?
     @Environment(\.dismiss) var dismiss
     
     var body: some View {
@@ -45,36 +46,61 @@ struct SlideshowView: View {
                     
                     Spacer()
                     
-                    // Photo display
-                    TabView(selection: $currentIndex) {
-                        ForEach(Array(photos.enumerated()), id: \.element.id) { index, photo in
-                            AsyncImage(url: URL(string: photo.imageUrl)) { phase in
-                                switch phase {
-                                case .empty:
-                                    ProgressView()
-                                        .scaleEffect(1.5)
-                                        .tint(.white)
-                                case .success(let image):
-                                    image
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
-                                case .failure:
-                                    VStack(spacing: 12) {
-                                        Image(systemName: "exclamationmark.triangle")
-                                            .font(.system(size: 50))
-                                            .foregroundColor(.gray)
-                                        Text("Failed to load")
-                                            .foregroundColor(.gray)
+                    // Photo display with vertical scrolling
+                    ScrollViewReader { proxy in
+                        ScrollView(.vertical, showsIndicators: false) {
+                            VStack(spacing: 0) {
+                                ForEach(Array(photos.enumerated()), id: \.element.id) { index, photo in
+                                    AsyncImage(url: URL(string: photo.imageUrl)) { phase in
+                                        switch phase {
+                                        case .empty:
+                                            Rectangle()
+                                                .fill(Color.black)
+                                                .frame(height: UIScreen.main.bounds.height - 180)
+                                                .overlay(
+                                                    ProgressView()
+                                                        .scaleEffect(1.5)
+                                                        .tint(.white)
+                                                )
+                                        case .success(let image):
+                                            image
+                                                .resizable()
+                                                .aspectRatio(contentMode: .fit)
+                                                .frame(height: UIScreen.main.bounds.height - 180)
+                                        case .failure:
+                                            Rectangle()
+                                                .fill(Color.black)
+                                                .frame(height: UIScreen.main.bounds.height - 180)
+                                                .overlay(
+                                                    VStack(spacing: 12) {
+                                                        Image(systemName: "exclamationmark.triangle")
+                                                            .font(.system(size: 50))
+                                                            .foregroundColor(.gray)
+                                                        Text("Failed to load")
+                                                            .foregroundColor(.gray)
+                                                    }
+                                                )
+                                        @unknown default:
+                                            Rectangle()
+                                                .fill(Color.black)
+                                                .frame(height: UIScreen.main.bounds.height - 180)
+                                        }
                                     }
-                                @unknown default:
-                                    ProgressView()
+                                    .id(index)
                                 }
                             }
-                            .tag(index)
+                        }
+                        .onChange(of: currentIndex) { oldValue, newValue in
+                            withAnimation(.easeInOut(duration: 1.0)) {
+                                proxy.scrollTo(newValue, anchor: .center)
+                            }
+                        }
+                        .onAppear {
+                            if !photos.isEmpty {
+                                proxy.scrollTo(0, anchor: .center)
+                            }
                         }
                     }
-                    .tabViewStyle(.page(indexDisplayMode: .automatic))
-                    .indexViewStyle(.page(backgroundDisplayMode: .always))
                     
                     Spacer()
                     
@@ -89,6 +115,9 @@ struct SlideshowView: View {
         .onAppear {
             loadPhotos()
         }
+        .onDisappear {
+            stopTimer()
+        }
     }
     
     private func loadPhotos() {
@@ -98,6 +127,9 @@ struct SlideshowView: View {
                 await MainActor.run {
                     photos = fetchedPhotos
                     isLoading = false
+                    if !photos.isEmpty {
+                        startTimer()
+                    }
                 }
             } catch {
                 await MainActor.run {
@@ -105,6 +137,19 @@ struct SlideshowView: View {
                 }
             }
         }
+    }
+    
+    private func startTimer() {
+        timer = Timer.scheduledTimer(withTimeInterval: 3.0, repeats: true) { _ in
+            withAnimation {
+                currentIndex = (currentIndex + 1) % photos.count
+            }
+        }
+    }
+    
+    private func stopTimer() {
+        timer?.invalidate()
+        timer = nil
     }
 }
 
